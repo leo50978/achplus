@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACH+ - Portfolio Professionnel</title>
+    
+    <!-- CDN TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- CDN Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <!-- CDN Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CDN Google Fonts (choix premium moderne) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Styles personnalisés et configuration des polices */
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #f59e0b;
+            --dark: #1f2937;
+            --light: #f9fafb;
+        }
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        /* Animation pour le menu burger */
+        .menu-line {
+            transition: all 0.3s ease;
+        }
+        
+        .menu-open .menu-line:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+        
+        .menu-open .menu-line:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .menu-open .menu-line:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+        
+        /* Animation pour les sections au défilement */
+        .section-hidden {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+        
+        .section-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Styles pour le splash screen */
+        #splashScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* Masquer le contenu principal initialement */
+        #mainContent {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    
+    <!-- SPLASH SCREEN -->
+    <div id="splashScreen" class="bg-gradient-to-br from-indigo-50 to-purple-100">
+        <div class="text-center p-8">
+            <!-- Logo placeholder avec style moderne -->
+            <div class="flex justify-center mb-6">
+    <div class="w-24 h-24 flex items-center justify-center shadow-xl overflow-hidden">
+        <img src="logoachplus-removebg-preview.png" alt="Logo A+" class="w-full h-full object-cover">
+    </div>
+</div>
+
+            
+            <!-- Texte d'introduction -->
+            <p class="text-lg text-gray-700 max-w-md mx-auto">Inspiration, confiance et innovation dans le business et l'artistique</p>
+            
+            <!-- Indicateur de chargement -->
+            <div class="mt-10">
+                <div class="h-1 w-32 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full mx-auto"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- CONTENU PRINCIPAL (initialement masqué) -->
+    <div id="mainContent" class="opacity-0">
+        
+        <!-- HEADER -->
+        <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-sm shadow-sm">
+            <div class="container mx-auto px-4 py-4">
+                <div class="flex justify-between items-center">
+                    <!-- Logo -->
+                   <div class="flex justify-center mb-6">
+    <div class="w-24 h-10  items-center justify-center overflow-hidden">
+        <img src="logoachplus-removebg-preview.png" alt="Logo A+" class="w-full h-full object-cover">
+    </div>
+</div>
+
+                    
+                    <!-- Menu desktop -->
+                    <nav class="hidden md:flex space-x-8">
+                        <a href="#accueil" class="text-gray-700 hover:text-indigo-600 font-medium transition-colors">Accueil</a>
+                        <a href="#apropos" class="text-gray-700 hover:text-indigo-600 font-medium transition-colors">À propos</a>
+                        <a href="#services" class="text-gray-700 hover:text-indigo-600 font-medium transition-colors">Services</a>
+                        <a href="#portfolio" class="text-gray-700 hover:text-indigo-600 font-medium transition-colors">Portfolio</a>
+                        <a href="#contact" class="text-gray-700 hover:text-indigo-600 font-medium transition-colors">Contact</a>
+                    </nav>
+                    
+                    <!-- CTA Header -->
+                    <div class="hidden md:block">
+                        <a href="#contact" class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-5 py-2.5 rounded-lg font-medium hover:shadow-lg transition-all duration-300">Travaillons ensemble</a>
+                    </div>
+                    
+                    <!-- Menu burger mobile -->
+                    <button id="menuToggle" class="md:hidden flex flex-col space-y-1.5 p-2">
+                        <span class="menu-line w-6 h-0.5 bg-gray-800"></span>
+                        <span class="menu-line w-6 h-0.5 bg-gray-800"></span>
+                        <span class="menu-line w-5 h-0.5 bg-gray-800"></span>
+                    </button>
+                </div>
+                
+                <!-- Menu mobile -->
+                <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 border-t border-gray-100 pt-4">
+                    <div class="flex flex-col space-y-4">
+                        <a href="#accueil" class="text-gray-700 hover:text-indigo-600 font-medium py-2">Accueil</a>
+                        <a href="#apropos" class="text-gray-700 hover:text-indigo-600 font-medium py-2">À propos</a>
+                        <a href="#services" class="text-gray-700 hover:text-indigo-600 font-medium py-2">Services</a>
+                        <a href="#portfolio" class="text-gray-700 hover:text-indigo-600 font-medium py-2">Portfolio</a>
+                        <a href="#contact" class="text-gray-700 hover:text-indigo-600 font-medium py-2">Contact</a>
+                        <a href="#contact" class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-5 py-3 rounded-lg font-medium text-center">Travaillons ensemble</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- SECTION HERO -->
+        <section id="accueil" class="py-16 md:py-24 px-4">
+            <div class="container mx-auto">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="section-hidden">
+                        <h1 class="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">Inspirer la <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">confiance</span> dans le business et l'artistique</h1>
+                        <p class="text-lg text-gray-600 mb-8">ACH+ accompagne les entrepreneurs aspirants et les talents créatifs dans leur développement personnel et professionnel, en fusionnant l'univers du business et de la musique urbaine.</p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="#contact" class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-8 py-3.5 rounded-lg font-semibold text-center hover:shadow-xl transition-all duration-300">Démarrer un projet</a>
+                            <a href="#portfolio" class="bg-white border border-gray-300 text-gray-800 px-8 py-3.5 rounded-lg font-semibold text-center hover:border-indigo-400 transition-all duration-300">Voir notre travail</a>
+                        </div>
+                    </div>
+                    <div class="section-hidden">
+                        <!-- Image placeholder avec style moderne -->
+                        <div class="relative">
+                            <div class="w-full h-80 md:h-96 bg-gradient-to-br from-indigo-100 to-purple-100 rounded-2xl shadow-xl overflow-hidden">
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <div class="text-center">
+                                        <i class="fas fa-lightbulb text-6xl text-amber-400 mb-4"></i>
+                                        <p class="font-heading text-xl font-bold text-gray-800">Innovation & Créativité</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Élément décoratif -->
+                            <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-gradient-to-r from-amber-400 to-orange-500 rounded-2xl shadow-lg -z-10"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SECTION À PROPOS -->
+        <section id="apropos" class="py-16 md:py-24 px-4 bg-white">
+            <div class="container mx-auto">
+                <div class="text-center mb-16 section-hidden">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-gradient-to-r from-indigo-100 to-purple-100 text-indigo-700 font-medium text-sm mb-4">Notre ADN</span>
+                    <h2 class="font-heading text-3xl md:text-4xl font-bold text-gray-900 mb-6">La fusion entre l'esprit d'entreprise et la créativité artistique</h2>
+                    <p class="text-lg text-gray-600 max-w-3xl mx-auto">ACH+  est un espace où l'ambition entrepreneuriale rencontre l'expression artistique, créant une synergie unique pour le développement personnel et professionnel.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="section-hidden">
+                        <div class="bg-gradient-to-br from-indigo-50 to-white p-8 rounded-2xl border border-gray-100 h-full">
+                            <div class="w-14 h-14 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center text-white text-2xl mb-6">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3 class="font-heading text-xl font-bold text-gray-900 mb-4">Business & Entrepreneuriat</h3>
+                            <p class="text-gray-600">Accompagnement personnalisé pour les aspirants entrepreneurs, avec des stratégies modernes et des outils concrets pour développer votre entreprise.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="section-hidden">
+                        <div class="bg-gradient-to-br from-amber-50 to-white p-8 rounded-2xl border border-gray-100 h-full">
+                            <div class="w-14 h-14 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 flex items-center justify-center text-white text-2xl mb-6">
+                                <i class="fas fa-microphone-alt"></i>
+                            </div>
+                            <h3 class="font-heading text-xl font-bold text-gray-900 mb-4">Culture Urbaine & Musique</h3>
+                            <p class="text-gray-600">Nous puisons dans l'énergie et l'authenticité du rap et de la musique urbaine pour inspirer des approches créatives et disruptives dans le business.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="section-hidden">
+                        <div class="bg-gradient-to-br from-purple-50 to-white p-8 rounded-2xl border border-gray-100 h-full">
+                            <div class="w-14 h-14 rounded-full bg-gradient-to-r from-purple-500 to-pink-600 flex items-center justify-center text-white text-2xl mb-6">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h3 class="font-heading text-xl font-bold text-gray-900 mb-4">Développement Personnel</h3>
+                            <p class="text-gray-600">Programmes conçus pour renforcer la confiance en soi, la prise de parole en public et la mentalité gagnante essentielle au succès.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SECTION SERVICES -->
+        <section id="services" class="py-16 md:py-24 px-4 bg-gradient-to-b from-gray-50 to-white">
+            <div class="container mx-auto">
+                <div class="text-center mb-16 section-hidden">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-gradient-to-r from-indigo-100 to-purple-100 text-indigo-700 font-medium text-sm mb-4">Nos Services</span>
+                    <h2 class="font-heading text-3xl md:text-4xl font-bold text-gray-900 mb-6">Solutions sur mesure pour vos ambitions</h2>
+                    <p class="text-lg text-gray-600 max-w-3xl mx-auto">Nous proposons une gamme de services conçus pour répondre aux besoins spécifiques des entrepreneurs et créatifs modernes.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="section-hidden bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-300">
+                        <div class="text-indigo-600 text-3xl mb-6">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3 class="font-heading text-xl font-bold text-gray-900 mb-4">Stratégie Business</h3>
+                        <p class="text-gray-600 mb-6">Planification et exécution de stratégies business adaptées à votre vision et marché.</p>
+                        <a href="#contact" class="text-indigo-600 font-medium flex items-center">En savoir plus <i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                    
+                    <div class="section-hidden bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-300">
+                        <div class="text-amber-600 text-3xl mb-6">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3 class="font-heading text-xl font-bold text-gray-900 mb-4">Direction Artistique</h3>
+                        <p class="text-gray-600 mb-6">Création d'identités visuelles fortes qui reflètent votre univers artistique ou entrepreneurial.</p>
+                        <a href="#contact" class="text-amber-600 font-medium flex items-center">En savoir plus <i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                    
+                    <div class="section-hidden bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-300">
+                        <div class="text-purple-600 text-3xl mb-6">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h3 class="font-heading text-xl font-bold text-gray-900 mb-4">Formation & Mentorat</h3>
+                        <p class="text-gray-600 mb-6">Programmes de développement personnel et professionnel pour entrepreneurs et artistes.</p>
+                        <a href="#contact" class="text-purple-600 font-medium flex items-center">En savoir plus <i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                    
+                    <div class="section-hidden bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-300">
+                        <div class="text-pink-600 text-3xl mb-6">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        <h3 class="font-heading text-xl font-bold text-gray-900 mb-4">Production Musicale</h3>
+                        <p class="text-gray-600 mb-6">Accompagnement dans la production et la promotion de projets musicaux urbains.</p>
+                        <a href="#contact" class="text-pink-600 font-medium flex items-center">En savoir plus <i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SECTION PORTFOLIO -->
+        <section id="portfolio" class="py-16 md:py-24 px-4 bg-white">
+            <div class="container mx-auto">
+                <div class="text-center mb-16 section-hidden">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-gradient-to-r from-indigo-100 to-purple-100 text-indigo-700 font-medium text-sm mb-4">Nos Réalisations</span>
+                    <h2 class="font-heading text-3xl md:text-4xl font-bold text-gray-900 mb-6">Projets qui inspirent confiance</h2>
+                    <p class="text-lg text-gray-600 max-w-3xl mx-auto">Découvrez des projets qui illustrent notre approche unique à l'intersection du business et de la création artistique.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="section-hidden group">
+                        <div class="bg-gradient-to-br from-indigo-50 to-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 h-full">
+                            <div class="h-48 bg-gradient-to-r from-indigo-400 to-purple-500 flex items-center justify-center">
+                                <i class="fas fa-briefcase text-6xl text-white opacity-80"></i>
+                            </div>
+                            <div class="p-8">
+                                <h3 class="font-heading text-xl font-bold text-gray-900 mb-4">Lancement Startup Tech</h3>
+                                <p class="text-gray-600 mb-6">Accompagnement complet pour le lancement d'une plateforme innovante dans l'économie créative.</p>
+                                <span class="inline-block px-4 py-1.5 rounded-full bg-indigo-100 text-indigo-700 font-medium text-sm">Business</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="section-hidden group">
+                        <div class="bg-gradient-to-br from-amber-50 to-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 h-full">
+                            <div class="h-48 bg-gradient-to-r from-amber-400 to-orange-500 flex items-center justify-center">
+                                <i class="fas fa-compact-disc text-6xl text-white opacity-80"></i>
+                            </div>
+                            <div class="p-8">
+                                <h3 class="font-heading text-xl font-bold text-gray-900 mb-4">Album Urbain</h3>
+                                <p class="text-gray-600 mb-6">Direction artistique et stratégie de promotion pour un album de rap qui a marqué la scène locale.</p>
+                                <span class="inline-block px-4 py-1.5 rounded-full bg-amber-100 text-amber-700 font-medium text-sm">Musique</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="section-hidden group">
+                        <div class="bg-gradient-to-br from-purple-50 to-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 h-full">
+                            <div class="h-48 bg-gradient-to-r from-purple-400 to-pink-500 flex items-center justify-center">
+                                <i class="fas fa-users text-6xl text-white opacity-80"></i>
+                            </div>
+                            <div class="p-8">
+                                <h3 class="font-heading text-xl font-bold text-gray-900 mb-4">Atelier Entrepreneurial</h3>
+                                <p class="text-gray-600 mb-6">Formation intensive de 3 jours pour entrepreneurs aspirants, fusionnant méthodologies business et mindset artistique.</p>
+                                <span class="inline-block px-4 py-1.5 rounded-full bg-purple-100 text-purple-700 font-medium text-sm">Formation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SECTION CONTACT -->
+        <section id="contact" class="py-16 md:py-24 px-4 bg-gradient-to-b from-gray-900 to-gray-800 text-white">
+            <div class="container mx-auto">
+                <div class="text-center mb-16 section-hidden">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-gradient-to-r from-indigo-400 to-purple-400 text-white font-medium text-sm mb-4">Contactez-nous</span>
+                    <h2 class="font-heading text-3xl md:text-4xl font-bold text-white mb-6">Travaillons ensemble</h2>
+                    <p class="text-lg text-gray-300 max-w-3xl mx-auto">Prêt à donner vie à votre projet entrepreneurial ou artistique ? Contactez-nous pour une consultation gratuite.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="section-hidden">
+                        <h3 class="font-heading text-2xl font-bold text-white mb-8">Informations de contact</h3>
+                        
+                        <div class="space-y-8">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center text-white text-xl mr-4 flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-heading font-bold text-lg mb-1">Adresse</h4>
+                                    <p class="text-gray-300">18 Rue Georges Sylvain #18</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 flex items-center justify-center text-white text-xl mr-4 flex-shrink-0">
+                                    <i class="fas fa-phone-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-heading font-bold text-lg mb-1">Téléphone</h4>
+                                    <p class="text-gray-300">+509 3856 6382</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-r from-purple-500 to-pink-600 flex items-center justify-center text-white text-xl mr-4 flex-shrink-0">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-heading font-bold text-lg mb-1">Email</h4>
+                                    <p class="text-gray-300">achplus3@gmail.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 flex items-center justify-center text-white text-xl mr-4 flex-shrink-0">
+                                    <i class="fab fa-facebook-f"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-heading font-bold text-lg mb-1">Réseaux sociaux</h4>
+                                    <p class="text-gray-300 mb-2">Suivez-nous sur Facebook</p>
+                                    <a href="https://www.facebook.com/profile.php?id=100054586203359" target="_blank" class="text-indigo-300 hover:text-white font-medium">Visitez notre page <i class="fas fa-external-link-alt ml-2 text-sm"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="section-hidden">
+                        <h3 class="font-heading text-2xl font-bold text-white mb-8">Envoyez-nous un message</h3>
+                        
+                        <form id="contactForm" class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="name" class="block text-gray-300 mb-2">Nom complet *</label>
+                                    <input type="text" id="name" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required>
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-gray-300 mb-2">Email *</label>
+                                    <input type="email" id="email" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="subject" class="block text-gray-300 mb-2">Sujet *</label>
+                                <input type="text" id="subject" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required>
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block text-gray-300 mb-2">Message *</label>
+                                <textarea id="message" rows="5" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-semibold py-3.5 rounded-lg hover:shadow-xl transition-all duration-300">Envoyer le message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- FOOTER -->
+        <footer class="bg-gray-900 text-gray-400 py-12 px-4">
+            <div class="container mx-auto">
+                <div class="grid md:grid-cols-3 gap-8 mb-10">
+                    <div>
+                        <div class="flex items-center space-x-2 mb-6">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center">
+                                <span class="font-heading text-lg font-bold text-white">A+</span>
+                            </div>
+                            <span class="font-heading text-xl font-bold text-white">ACH+</span>
+                        </div>
+                        <p class="mb-6">Inspirer la confiance et l'innovation à l'intersection du business et de la création artistique.</p>
+                        <div class="flex space-x-4">
+                            <a href="https://www.facebook.com/profile.php?id=100054586203359" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-indigo-600 transition-colors">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-amber-600 transition-colors">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-blue-500 transition-colors">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-heading font-bold text-white text-lg mb-6">Liens rapides</h4>
+                        <ul class="space-y-3">
+                            <li><a href="#accueil" class="hover:text-white transition-colors">Accueil</a></li>
+                            <li><a href="#apropos" class="hover:text-white transition-colors">À propos</a></li>
+                            <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+                            <li><a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a></li>
+                            <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-heading font-bold text-white text-lg mb-6">Newsletter</h4>
+                        <p class="mb-4">Recevez des conseils exclusifs sur l'entrepreneuriat et la créativité.</p>
+                        <form class="flex">
+                            <input type="email" placeholder="Votre email" class="flex-grow bg-gray-800 border border-gray-700 rounded-l-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                            <button type="submit" class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-5 rounded-r-lg font-medium">S'inscrire</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="pt-8 border-t border-gray-800 text-center">
+                    <p>&copy; <span id="currentYear"></span> ACH+ . Tous droits réservés.</p>
+                    <p class="mt-2 text-sm">Conçu avec passion pour les entrepreneurs et créatifs modernes.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- SCRIPTS -->
+    <script>
+        // Initialiser l'année actuelle dans le footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Animation du splash screen avec Anime.js
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animation du splash screen
+            const splashScreen = document.getElementById('splashScreen');
+            const mainContent = document.getElementById('mainContent');
+            
+            // Créer l'animation avec Anime.js
+            const splashAnimation = anime.timeline({
+                easing: 'easeInOutExpo',
+                duration: 800
+            });
+            
+            // Démarrer l'animation après 3 secondes
+            setTimeout(function() {
+                splashAnimation
+                    .add({
+                        targets: '#splashScreen',
+                        opacity: 0,
+                        scale: 0.9,
+                        complete: function() {
+                            splashScreen.style.display = 'none';
+                            mainContent.style.opacity = '1';
+                        }
+                    });
+            }, 3000);
+            
+            // Gestion du menu burger mobile
+            const menuToggle = document.getElementById('menuToggle');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            menuToggle.addEventListener('click', function() {
+                this.classList.toggle('menu-open');
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Fermer le menu mobile lors du clic sur un lien
+            const mobileLinks = document.querySelectorAll('#mobileMenu a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    menuToggle.classList.remove('menu-open');
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+            
+            // Animation des sections au défilement
+            const sections = document.querySelectorAll('.section-hidden');
+            
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('section-visible');
+                    }
+                });
+            }, observerOptions);
+            
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+            
+            // Gestion du formulaire de contact
+            const contactForm = document.getElementById('contactForm');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Récupération des données du formulaire
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value;
+                
+                // Ici, normalement on enverrait les données à un serveur
+                // Pour cette démo, on simule un envoi réussi
+                
+                // Animation de succès
+                const submitButton = contactForm.querySelector('button[type="submit"]');
+                const originalText = submitButton.textContent;
+                
+                submitButton.textContent = 'Message envoyé !';
+                submitButton.classList.remove('from-indigo-500', 'to-purple-600');
+                submitButton.classList.add('from-green-500', 'to-emerald-600');
+                
+                // Réinitialiser le formulaire après 3 secondes
+                setTimeout(function() {
+                    contactForm.reset();
+                    submitButton.textContent = originalText;
+                    submitButton.classList.remove('from-green-500', 'to-emerald-600');
+                    submitButton.classList.add('from-indigo-500', 'to-purple-600');
+                }, 3000);
+                
+                // Dans un cas réel, vous enverriez les données à votre serveur
+                console.log('Formulaire envoyé:', { name, email, subject, message });
+            });
+            
+            // Animation douce pour les liens d'ancrage
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        e.preventDefault();
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Animation de survol pour les cartes de services
+            const serviceCards = document.querySelectorAll('#services > div > div');
+            serviceCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
